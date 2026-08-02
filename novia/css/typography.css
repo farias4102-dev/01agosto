@@ -1,0 +1,88 @@
+/* 
+ * ---------------------------------------------------------
+ * SISTEMA TIPOGRÁFICO
+ * ---------------------------------------------------------
+ */
+
+/* Estilos de cuerpo base, optimizando el suavizado de la tipografía */
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Texto de visualización prominente (Ej. Títulos de inicio) */
+.display-text {
+  font-family: var(--font-display);
+  font-weight: 300;
+  /* Escala fluidamente entre 1.8rem y 3.2rem dependiendo del ancho del viewport */
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-align: center;
+  /* Brillo etéreo detrás del texto */
+  text-shadow: 0 0 40px rgba(255, 238, 221, 0.15);
+}
+
+/* Título superior de cada poema (Ej. Nombre de la flor) */
+.poem-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--accent-gold);
+  margin-bottom: 1.5rem;
+  /* Resplandor sutil coloreado */
+  text-shadow: 0 0 20px rgba(244, 167, 66, 0.3);
+}
+
+/* Texto narrativo o poético principal */
+.poem-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  /* Escala tipográfica fluida */
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  line-height: 2;
+  letter-spacing: 0.03em;
+  font-style: italic;
+  /* Brillo envolvente */
+  text-shadow: 0 0 30px rgba(240, 230, 211, 0.1);
+}
+
+/* Línea individual de un poema (permite separar versos) */
+.poem-line {
+  display: block;
+  margin-bottom: 0.3em;
+}
+
+/* Estilos para la interfaz gráfica mínima y controles */
+.ui-text {
+  font-family: var(--font-ui);
+  font-weight: 300;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Texto final de despedida o cierre cinemático */
+.finale-text {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  line-height: 1.8;
+  text-align: center;
+  max-width: 700px;
+  margin: auto;
+  /* Fuerte resplandor para contraste máximo */
+  text-shadow: 0 0 60px rgba(255, 238, 221, 0.2);
+}
+
+/* Tipografía de los botones iterativos */
+.button-text {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}

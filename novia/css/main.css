@@ -1,0 +1,305 @@
+/* Definición de variables globales y esquema de colores */
+:root {
+  /* Cielo y fondo (Gradiente cinemático) */
+  --sky-top: #05080f;
+  --sky-mid: #0a0e1a;
+  --sky-bottom: #1a1f3a;
+  
+  /* Iluminación lunar y resplandores */
+  --moon-color: #e8dcc8;
+  --moon-glow: rgba(255, 238, 221, 0.25);
+  
+  /* Colores de texto */
+  --text-primary: #f0e6d3;
+  --text-secondary: #c8b89a;
+  
+  /* Efectos de cristal (Glassmorphism) */
+  --glass-bg: rgba(10, 14, 26, 0.75);
+  --glass-border: rgba(240, 230, 211, 0.12);
+  --glass-blur: 20px;
+  
+  /* Acentos de color (Inspirados en arte) */
+  --accent-gold: #f4a742;
+  --accent-rose: #e84057;
+  --accent-lavender: #9b7fd4;
+  --accent-cyan: #6fa8dc;
+  
+  /* Tonos del suelo y naturaleza */
+  --ground-dark: #0d1f12;
+  --ground-light: #1a3a22;
+  
+  /* Transiciones predefinidas */
+  --transition-cinematic: 3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow: 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-medium: 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  
+  /* Familias tipográficas */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'EB Garamond', serif;
+  --font-ui: 'Outfit', sans-serif;
+}
+
+/* Reset universal para control absoluto del estilo */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none; /* Evita la selección accidental de texto para mantener inmersión */
+}
+
+/* Configuración base del documento */
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* Sin scroll para experiencia inmersiva tipo canvas */
+  background-color: var(--sky-top);
+  color: var(--text-primary);
+  cursor: default;
+  /* Oculta las barras de desplazamiento (scrollbars) nativas */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Contenedor principal a pantalla completa */
+#experience {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Lienzo de gráficos posicionado debajo de la UI */
+#garden-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* 
+ * --------------------------------
+ * PANTALLA DE INTRODUCCIÓN
+ * --------------------------------
+ */
+#intro-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  background-color: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity var(--transition-cinematic), visibility var(--transition-cinematic);
+}
+
+#intro-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* El texto de introducción arranca oculto (se animará por JS) */
+#intro-text {
+  opacity: 0;
+  margin-bottom: 3rem;
+}
+
+/* Botón de inicio con estilo Glassmorphism */
+#start-button {
+  background: rgba(240, 230, 211, 0.08);
+  border: 1px solid rgba(240, 230, 211, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 1rem 3rem;
+  border-radius: 50px;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.9);
+  color: var(--text-primary);
+  transition: all var(--transition-medium);
+  outline: none;
+}
+
+#start-button:hover {
+  background: rgba(240, 230, 211, 0.15);
+  border-color: rgba(240, 230, 211, 0.4);
+  box-shadow: 0 0 20px var(--moon-glow);
+  transform: scale(1.02);
+}
+
+/* 
+ * --------------------------------
+ * PANTALLA DE POEMAS (MODAL)
+ * --------------------------------
+ */
+#poem-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: all var(--transition-cinematic);
+}
+
+/* Estado activo del overlay de poema */
+#poem-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(5, 8, 15, 0.4);
+}
+
+/* Tarjeta contenedora del poema con Glassmorphism */
+#poem-container {
+  max-width: 600px;
+  padding: 3rem 3.5rem;
+  border-radius: 20px;
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  transform: scale(0.95);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  transition: all var(--transition-cinematic);
+}
+
+#poem-overlay.active #poem-container {
+  transform: scale(1);
+}
+
+#poem-flower-name {
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+#poem-text {
+  line-height: 2;
+  white-space: pre-line; /* Respeta los saltos de línea del poema */
+}
+
+/* 
+ * --------------------------------
+ * INTERFAZ DE USUARIO (UI OVERLAY)
+ * --------------------------------
+ */
+#ui-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  pointer-events: none; /* Deja pasar los clics al canvas, a menos que se trate de botones específicos */
+}
+
+#progress-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+}
+
+/* Control de audio inferior derecho */
+#audio-toggle {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(240, 230, 211, 0.08);
+  border: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  pointer-events: all;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  transition: background var(--transition-fast);
+}
+
+#audio-toggle:hover {
+  background: rgba(240, 230, 211, 0.15);
+}
+
+/* 
+ * --------------------------------
+ * OVERLAY FINAL
+ * --------------------------------
+ */
+#finale-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-cinematic);
+}
+
+#finale-overlay.active {
+  opacity: 1;
+}
+
+/* 
+ * --------------------------------
+ * UTILIDADES
+ * --------------------------------
+ */
+
+/* Clase oculto reutilizable */
+.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* Líneas de poema */
+.poem-line {
+  display: block;
+  margin-bottom: 0.3em;
+}
+
+/* Cursor interactivo cuando se hace hover sobre flores */
+#garden-canvas.interactive-hover {
+  cursor: pointer;
+}
+
+/* Indicador de progreso — posicionar con pointer-events */
+#progress-indicator {
+  pointer-events: none;
+}
+
+/* Audio toggle — asegurar pointer events */
+#audio-toggle {
+  pointer-events: all;
+}

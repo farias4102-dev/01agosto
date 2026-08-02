@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Metadatos básicos -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Una experiencia cinemática e interactiva.">
+  <meta name="theme-color" content="#05080f">
+
+  <!-- Título de la experiencia -->
+  <title>Jardín del Silencio</title>
+
+  <!-- Preconexión para fuentes de Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Importación de fuentes tipográficas: Cormorant Garamond, EB Garamond y Outfit -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=EB+Garamond:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Estilos de la aplicación -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/typography.css">
+
+  <!-- Scripts de la aplicación (cargados en orden con defer) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/camera.js" defer></script>
+  <script src="js/intro.js" defer></script>
+  <script src="js/music.js" defer></script>
+  <script src="js/rain.js" defer></script>
+  <script src="js/flowers.js" defer></script>
+  <script src="js/poems.js" defer></script>
+  <script src="js/particles.js" defer></script>
+  <script src="js/ui.js" defer></script>
+</head>
+<body>
+  <!-- Contenedor principal de la experiencia interactiva -->
+  <div id="experience">
+    <!-- Lienzo de renderizado principal (WebGL/Canvas2D) -->
+    <canvas id="garden-canvas"></canvas>
+    
+    <!-- Superposición de introducción -->
+    <div id="intro-overlay">
+      <p id="intro-text" class="display-text">Para la persona que convirtió mi vida en un jardín.</p>
+      <button id="start-button" class="button-text">Comenzar</button>
+    </div>
+    
+    <!-- Superposición para la lectura de poemas -->
+    <div id="poem-overlay" class="hidden">
+      <div id="poem-container">
+        <span id="poem-flower-name" class="poem-title"></span>
+        <p id="poem-text" class="poem-body"></p>
+      </div>
+    </div>
+    
+    <!-- Interfaz de usuario (UI) minimalista -->
+    <div id="ui-overlay">
+      <div id="progress-indicator" class="ui-text hidden"></div>
+      <button id="audio-toggle" class="ui-text" aria-label="Alternar audio">♪</button>
+    </div>
+    
+    <!-- Superposición final para el clímax de la experiencia -->
+    <div id="finale-overlay" class="hidden">
+      <p id="finale-text" class="finale-text display-text"></p>
+    </div>
+  </div>
+
+  <!-- Fallback para navegadores sin JavaScript habilitado -->
+  <noscript>
+    <div style="display: flex; justify-content: center; align-items: center; height: 100vh; background: #05080f; color: #f0e6d3; font-family: 'Outfit', sans-serif; text-align: center; padding: 2rem;">
+      <p>Esta experiencia cinemática requiere JavaScript para funcionar correctamente.<br>Por favor, actívalo en tu navegador.</p>
+    </div>
+  </noscript>
+</body>
+</html>
